@@ -1,0 +1,77 @@
+index.html 
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Borcanul Nostru 💌</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ffd1dc, #ffe6f0);
+    padding: 50px;
+}
+
+h1 {
+    color: #d63384;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e6005c;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 28px;
+    color: #99004d;
+}
+</style>
+</head>
+<body>
+
+<h1>Borcanul nostru 💌</h1>
+<p>Apasă pentru a extrage bilețelul de azi</p>
+
+<button onclick="drawNumber()">Extrage 💖</button>
+
+<div id="result"></div>
+
+<script>
+let numbers = [];
+let usedNumbers = JSON.parse(localStorage.getItem("usedNumbers")) || [];
+
+if (usedNumbers.length === 0) {
+    numbers = Array.from({length: 65}, (_, i) => i + 1);
+    numbers.sort(() => Math.random() - 0.5);
+    localStorage.setItem("shuffledNumbers", JSON.stringify(numbers));
+} else {
+    numbers = JSON.parse(localStorage.getItem("shuffledNumbers"));
+}
+
+function drawNumber() {
+    if (usedNumbers.length >= 65) {
+        document.getElementById("result").innerText = "Toate bilețelele au fost extrase 💞";
+        return;
+    }
+
+    let nextNumber = numbers[usedNumbers.length];
+    usedNumbers.push(nextNumber);
+
+    localStorage.setItem("usedNumbers", JSON.stringify(usedNumbers));
+
+    document.getElementById("result").innerText = "Bilețelul #" + nextNumber + " 💌";
+}
+</script>
+
+</body>
+</html>
